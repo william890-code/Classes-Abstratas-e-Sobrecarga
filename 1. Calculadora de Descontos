@@ -1,0 +1,39 @@
+public abstract class Loja
+{
+     public abstract double CalcularDesconto(double valor);
+     public abstract double CalcularDesconto(double valor, double percentual);
+}
+
+public class Produto : Loja
+{
+    public string Nome { get; set; }
+    public double Preco { get; set; }
+
+    public Produto(string nome, double preco)
+    {
+        this.Nome = nome;
+        this.Preco = preco;
+    }
+
+    public override double CalcularDesconto(double valor)
+    {
+        return valor * 0.10;
+    }
+
+    public override double CalcularDesconto(double valor, double percentual)
+    {
+        return valor * (percentual / 100);
+    }
+}
+
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        Produto produto1 = new Produto("Smartphone", 2000);
+        Console.WriteLine($"{produto1.Nome} - Preço Original: R$ {produto1.Preco}");
+        Console.WriteLine($"{produto1.Nome} - Desconto padrao: R$ {produto1.CalcularDesconto(produto1.Preco)} - Valor do item: {produto1.Preco - produto1.CalcularDesconto(produto1.Preco)} ");
+        Console.WriteLine($"{produto1.Nome} - Desconto personalizado: R$ {produto1.CalcularDesconto(produto1.Preco, 25)} - Valor do item: {produto1.Preco - produto1.CalcularDesconto(produto1.Preco, 25)}");
+    }
+}
